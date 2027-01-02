@@ -61,7 +61,7 @@ class BasilConfig(PreTrainedConfig):
         self.rope_parameters = {"rope_type": "default", "rope_theta": rotary_base}
         self.rope_theta = rotary_base
 
-        kwargs.setdefault("architectures", ["BasilForBlockDiffusion"])
+        kwargs["architectures"] = ["BasilForBlockDiffusion"]
         # Chat turns end with <|im_end|> (3), not the tokenizer's eos (0).
         kwargs.setdefault("eos_token_id", 3)
         kwargs.setdefault("pad_token_id", 1)
